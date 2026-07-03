@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Sign In</title>
+</head>
+<body style="margin:0; padding:0; min-height:100vh; display:flex; align-items:center; justify-content:center; background: linear-gradient(135deg, #e9e3f5, #d9cdf0); font-family: 'Segoe UI', Arial, sans-serif;">
+
+    <div style="display:flex; width:850px; max-width:95%; min-height:480px; background:#fff; border-radius:20px; overflow:hidden; box-shadow: 0 20px 50px rgba(103,58,183,0.25);">
+
+        <!-- LEFT PURPLE PANEL -->
+        <div style="position:relative; width:45%; background: linear-gradient(160deg, #8e5fe0, #6a3fc7); padding:45px 35px; box-sizing:border-box; color:#fff; overflow:hidden;">
+
+            <div style="position:absolute; top:30px; right:30px; width:70px; height:70px; background-image: radial-gradient(circle, rgba(255,255,255,0.5) 1.5px, transparent 1.5px); background-size: 10px 10px; opacity:0.7;"></div>
+            <div style="position:absolute; top:25px; left:25px; font-size:22px; color:rgba(255,255,255,0.6); font-weight:bold;">+</div>
+            <div style="position:absolute; top:170px; right:60px; font-size:18px; color:rgba(255,255,255,0.4); font-weight:bold;">+</div>
+            <div style="position:absolute; bottom:60px; left:60px; font-size:20px; color:rgba(255,255,255,0.4); font-weight:bold;">+</div>
+            <div style="position:absolute; top:80px; left:15px; width:14px; height:14px; border:2px solid rgba(255,255,255,0.5); border-radius:50%;"></div>
+            <div style="position:absolute; bottom:90px; right:40px; width:10px; height:10px; border:2px solid rgba(255,255,255,0.5); border-radius:50%;"></div>
+            <div style="position:absolute; bottom:30px; left:130px; width:12px; height:12px; border:2px solid rgba(255,255,255,0.4); border-radius:50%;"></div>
+
+            <svg style="position:absolute; bottom:-40px; left:-30px; width:260px; height:260px; opacity:0.25;" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <path fill="#ffffff" d="M45.3,-58.3C58.6,-49.6,69.2,-35.9,73.6,-20.4C78,-4.9,76.2,12.4,68.8,26.6C61.4,40.8,48.4,51.9,34,60.6C19.6,69.3,3.8,75.6,-12.9,75.6C-29.6,75.7,-47.2,69.5,-58.4,57.3C-69.6,45.1,-74.4,26.9,-75.6,8.5C-76.8,-9.9,-74.4,-28.5,-64.5,-42C-54.6,-55.5,-37.2,-63.9,-20.2,-70.5C-3.2,-77.1,13.4,-81.9,27.9,-77.5C42.4,-73.1,55,-67,45.3,-58.3Z" transform="translate(100 100)" />
+            </svg>
+
+            <svg style="position:absolute; top:-20px; right:-20px; width:180px; height:180px; opacity:0.2;" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <path fill="none" stroke="#ffffff" stroke-width="2" d="M10,100 C40,60 80,140 110,90 S160,40 190,80" />
+                <path fill="none" stroke="#ffffff" stroke-width="2" d="M10,130 C40,90 80,170 110,120 S160,70 190,110" />
+            </svg>
+
+            <div style="position:relative; z-index:2; margin-top:130px;">
+                <h1 style="font-size:26px; margin:0 0 12px 0; font-weight:700;">Welcome back!</h1>
+                <p style="font-size:14px; line-height:1.6; color:rgba(255,255,255,0.85); margin:0;">
+                    You can sign in to access with your existing account.
+                </p>
+            </div>
+        </div>
+
+        <!-- RIGHT WHITE PANEL -->
+        <div style="width:55%; padding:50px 45px; box-sizing:border-box; display:flex; flex-direction:column; justify-content:center;">
+
+            <h2 style="margin:0 0 10px 0; color:#333; font-size:24px; font-weight:700;">Sign In</h2>
+
+            <p th:if="${param.registered}" style="color:#2e7d32; background:#eaf6ea; padding:10px 14px; border-radius:8px; font-size:13px; margin:0 0 15px 0;">
+                Registration successful! Please sign in.
+            </p>
+
+            <p th:if="${loginError}" th:text="${loginError}"
+               style="color:#e53935; background:#fdecea; padding:10px 14px; border-radius:8px; font-size:13px; margin:0 0 15px 0;"></p>
+
+            <form th:action="@{/login}" method="post">
+
+                <div style="margin-bottom:16px;">
+                    <input type="text" name="username" placeholder="Full name"
+                           style="width:100%; padding:12px 14px; border:1px solid #e0dced; border-radius:8px; background:#f7f5fb; box-sizing:border-box; font-size:14px; outline:none;" />
+                </div>
+
+                <div style="margin-bottom:10px;">
+                    <input type="password" name="password" placeholder="Password"
+                           style="width:100%; padding:12px 14px; border:1px solid #e0dced; border-radius:8px; background:#f7f5fb; box-sizing:border-box; font-size:14px; outline:none;" />
+                </div>
+
+                <div style="display:flex; justify-content:space-between; align-items:center; margin:14px 0 22px 0; font-size:13px;">
+                    <label style="color:#555; display:flex; align-items:center; gap:6px;">
+                        <input type="checkbox" name="rememberMe" style="accent-color:#6a3fc7;" />
+                        Remember me
+                    </label>
+                    <a href="#" style="color:#8e5fe0; text-decoration:none;">Forgot password?</a>
+                </div>
+
+                <button type="submit"
+                        style="width:100%; padding:13px; border:none; border-radius:8px; background: linear-gradient(135deg, #8e5fe0, #6a3fc7); color:#fff; font-size:15px; font-weight:600; cursor:pointer; box-shadow:0 8px 20px rgba(106,63,199,0.35);">
+                    Sign In
+                </button>
+
+                <p style="text-align:center; margin-top:22px; font-size:13px; color:#777;">
+                    New here?
+                    <a th:href="@{/register}" style="color:#6a3fc7; font-weight:600; text-decoration:none;">Create an Account</a>
+                </p>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

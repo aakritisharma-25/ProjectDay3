@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Register</title>
+</head>
+<body style="margin:0; padding:0; min-height:100vh; display:flex; align-items:center; justify-content:center; background: linear-gradient(135deg, #e9e3f5, #d9cdf0); font-family: 'Segoe UI', Arial, sans-serif;">
+
+    <div style="width:420px; max-width:92%; background:#fff; border-radius:16px; padding:40px 35px; box-shadow: 0 20px 50px rgba(103,58,183,0.25); box-sizing:border-box;">
+
+        <h2 style="margin:0 0 6px 0; color:#333; font-size:24px; font-weight:700;">Create an Account</h2>
+        <p style="margin:0 0 25px 0; color:#888; font-size:13px;">Fill in your details to sign up</p>
+
+        <form th:action="@{/register}" th:object="${user}" method="post">
+
+            <label style="display:block; margin-bottom:6px; font-size:13px; font-weight:600; color:#555;">Full Name</label>
+            <input type="text" th:field="*{username}" placeholder="e.g. John Smith"
+                   style="width:100%; padding:11px 13px; border:1px solid #e0dced; border-radius:8px; background:#f7f5fb; box-sizing:border-box; font-size:14px;" />
+            <div th:if="${#fields.hasErrors('username')}" th:errors="*{username}" style="color:#e53935; font-size:12px; margin-top:4px;"></div>
+
+            <label style="display:block; margin:16px 0 6px 0; font-size:13px; font-weight:600; color:#555;">Email</label>
+            <input type="text" th:field="*{email}" placeholder="you@example.com"
+                   style="width:100%; padding:11px 13px; border:1px solid #e0dced; border-radius:8px; background:#f7f5fb; box-sizing:border-box; font-size:14px;" />
+            <div th:if="${#fields.hasErrors('email')}" th:errors="*{email}" style="color:#e53935; font-size:12px; margin-top:4px;"></div>
+
+            <label style="display:block; margin:16px 0 6px 0; font-size:13px; font-weight:600; color:#555;">Age</label>
+            <input type="number" th:field="*{age}" placeholder="18 - 60"
+                   style="width:100%; padding:11px 13px; border:1px solid #e0dced; border-radius:8px; background:#f7f5fb; box-sizing:border-box; font-size:14px;" />
+            <div th:if="${#fields.hasErrors('age')}" th:errors="*{age}" style="color:#e53935; font-size:12px; margin-top:4px;"></div>
+
+            <label style="display:block; margin:16px 0 6px 0; font-size:13px; font-weight:600; color:#555;">Password</label>
+            <input type="password" th:field="*{password}" placeholder="At least 6 characters"
+                   style="width:100%; padding:11px 13px; border:1px solid #e0dced; border-radius:8px; background:#f7f5fb; box-sizing:border-box; font-size:14px;" />
+            <div th:if="${#fields.hasErrors('password')}" th:errors="*{password}" style="color:#e53935; font-size:12px; margin-top:4px;"></div>
+
+            <button type="submit"
+                    style="width:100%; margin-top:24px; padding:13px; border:none; border-radius:8px; background: linear-gradient(135deg, #8e5fe0, #6a3fc7); color:#fff; font-size:15px; font-weight:600; cursor:pointer;">
+                Register
+            </button>
+
+            <p style="text-align:center; margin-top:20px; font-size:13px; color:#777;">
+                Already have an account?
+                <a th:href="@{/login}" style="color:#6a3fc7; font-weight:600; text-decoration:none;">Sign In</a>
+            </p>
+
+        </form>
+
+    </div>
+
+</body>
+</html>
